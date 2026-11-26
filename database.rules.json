@@ -1,0 +1,87 @@
+{
+  "rules": {
+    "conversations": {
+      ".read": "auth != null",
+      "$chatId": {
+        ".write": "auth != null && ($chatId.contains(auth.uid) || $chatId.beginsWith('group_') || $chatId.beginsWith('artist_') || $chatId.beginsWith('shop_') || $chatId.beginsWith('page_'))",
+        "messages": {
+          "$msgId": {
+            "fromUid": {
+              ".validate": "(!data.exists() && newData.val() === auth.uid) || newData.val() === data.val()"
+            },
+            "text": {
+              ".validate": "newData.isString() && newData.val().length <= 2000"
+            }
+          }
+        }
+      }
+    },
+
+    "userChats": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null",
+        "$chatId": {
+          "t":  { ".validate": "newData.isString() && newData.val().length <= 10" },
+          "o":  { ".validate": "newData.isString() && newData.val().length <= 128" },
+          "lt": { ".validate": "newData.isString() && newData.val().length <= 200" },
+          "mt": { ".validate": "newData.isString() && newData.val().length <= 20" },
+          "fn": { ".validate": "newData.isString() && newData.val().length <= 80" },
+          "fu": { ".validate": "newData.isString() && newData.val().length <= 128" },
+          "ts": { ".validate": "newData.isNumber()" },
+          "u":  { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "s":  { ".validate": "newData.isNumber()" },
+          "a":  { ".validate": "newData.isNumber()" },
+          "d":  { ".validate": "newData.isNumber()" },
+          "n":  { ".validate": "newData.isString() && newData.val().length <= 80" },
+          "ph": { ".validate": "newData.isString() && newData.val().length <= 400" },
+          "$autre": { ".validate": false }
+        }
+      }
+    },
+
+    "bizChats": {
+      "$bizKey": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "$visitorUid": {
+          "lt": { ".validate": "newData.isString() && newData.val().length <= 200" },
+          "mt": { ".validate": "newData.isString() && newData.val().length <= 20" },
+          "fn": { ".validate": "newData.isString() && newData.val().length <= 80" },
+          "fu": { ".validate": "newData.isString() && newData.val().length <= 128" },
+          "ts": { ".validate": "newData.isNumber()" },
+          "u":  { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "vn": { ".validate": "newData.isString() && newData.val().length <= 80" },
+          "vp": { ".validate": "newData.isString() && newData.val().length <= 400" },
+          "$autre": { ".validate": false }
+        }
+      }
+    },
+
+    "artistConversations": {
+      "$artistId": {
+        ".read": "auth != null",
+        "$visitorUid": {
+          ".write": "auth != null",
+          "messages": {
+            "$msgId": {
+              "fromUid": {
+                ".validate": "(!data.exists() && newData.val() === auth.uid) || newData.val() === data.val()"
+              },
+              "text": {
+                ".validate": "newData.isString() && newData.val().length <= 2000"
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "online": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && $uid === auth.uid"
+      }
+    }
+  }
+}
