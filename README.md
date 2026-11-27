@@ -1,69 +1,56 @@
-# 🌸 Tsengo — Tambajotra Sosialy Malagasy
+# 🌸 Mitrengo — Tambajotra Sosialy Malagasy (VERSION LITE)
 
-## Stack
+Version **lite** nadio tsara : nanesorana ny fako rehetra (patch scripts, test scripts,
+dossier android duplicate, backups), ary ny anarana rehetra dia **Mitrengo** izao.
+
+## ✨ Ny vavao amin'ity version lite ity
+
+- **Anarana**: Trengo/Tsengo rehetra → **Mitrengo** (fichiers, codes, icons, manifest, SW)
+- **Fako nesorina**: `patch-*.cjs`, `test-*.mjs`, `*.patch`, `part*.txt`, `*.py` scripts,
+  `tools/`, `.github/`, `android/`, dossier `Tsengo/` duplicate, `telegram.BACKUP.js`,
+  screenshots `notif-*.png`, icons `tsengo-*` duplicates
+- **Lite mode**: mbola **ON by default** (toy Facebook Lite — tsy maka données be,
+  thumbnails kely, tsy auto-play video)
+- **index.html** madio: tsy misy comment fragment na meta duplicate
+
+## 🧱 Stack
+
 - **React + Vite** — Frontend
-- **Firebase** — Auth + Firestore + Realtime DB (FREE)
-- **Cloudinary** — Sary sy Video storage (FREE 25GB)
-- **OneSignal** — Push Notifications (FREE unlimited)
-- **Render** — Hosting (FREE)
+- **Firebase** — Auth + Firestore + Realtime DB
+- **Cloudinary** — Sary/video
+- **OneSignal** — Push notifications
+- **Render** — Hosting
 
----
+## 🚀 Setup
 
-## 🚀 Setup complet
+1. Firebase project **mitrengo** → Auth (Email/Password) + Firestore + Realtime DB
+2. Cloudinary free account → unsigned upload preset
+3. OneSignal → Web Push → Site URL `https://mitrengo.onrender.com`
+4. Asio ny `.env` (jereo `.env.example`)
+5. Deploy: Render → Environment Variables → Redeploy
 
-### 1. Firebase
-1. console.firebase.google.com → New Project `tsengo`
-2. Enable: **Authentication** (Email/Password) + **Firestore** + **Realtime Database**
-3. Project Settings → Web App → copy config → asiana `.env`
-
-### 2. Cloudinary
-1. cloudinary.com → Free account
-2. Dashboard → copy **Cloud Name**
-3. Settings → Upload → Add upload preset → **Unsigned** → copy preset name
-
-### 3. OneSignal ✅ VITA
-- **App ID:** `4906cf47-153d-4eac-bf4a-2d8ca0df0f26`
-- **REST API Key:** ao amin'ny Render Environment Variables
-
-#### Farany: Configure Web Push ao OneSignal
-1. onesignal.com → Tsengo App → **Settings → Platforms**
-2. Tsindrio **Web** → Configure
-3. **Site URL:** `https://tsengo.onrender.com`
-4. **Auto-prompt:** Enable
-5. Save
-
-### 4. Environment Variables (.env)
-```
-VITE_FIREBASE_API_KEY=...
-VITE_FIREBASE_AUTH_DOMAIN=...
-VITE_FIREBASE_DATABASE_URL=...
-VITE_FIREBASE_PROJECT_ID=...
-VITE_FIREBASE_MESSAGING_SENDER_ID=...
-VITE_FIREBASE_APP_ID=...
-VITE_CLOUDINARY_CLOUD_NAME=...
-VITE_CLOUDINARY_UPLOAD_PRESET=...
-VITE_ONESIGNAL_APP_ID=4906cf47-153d-4eac-bf4a-2d8ca0df0f26
-VITE_ONESIGNAL_REST_API_KEY=os_v2_app_jedm6...
-```
-
-### 5. GitHub + Render
 ```bash
-git add . && git commit -m "OneSignal push notifications"
-git push
+npm install
+npm run dev     # development
+npm run build   # production
 ```
-Render → Environment Variables → asio ireo keys rehetra → Redeploy
 
----
+## ⚠️ Zavatra tadiavina marina
 
-## 🔔 Fomba fiasan'ny notifications
+- **Backend URL**: ovay ho `https://mitrengo-backend.onrender.com` raha mitovy ny anarana
+  (izao dia efa izany no default ao amin'ny code). Raha tsy ovaina ilay backend, avereno
+  ao amin'ny `.env`: `VITE_BACKEND_URL=<url-backend-ohatra>`
+- **Firebase config**: soloina ny an'ny projet Firebase **mitrengo** manokana
+- **Fanorona**: misy Firebase projet separé `mitrengo-fanorona` (afaka ovaina ao
+  amin'ny `src/games/fanorona/fanoronaOnline.js` sy `public/fanorona.html`)
+
+## 🔔 Notifications
 
 | Event | Firestore | OneSignal Push |
-|-------|-----------|----------------|
-| Message vaovao | ✅ | ✅ milatra telefona |
-| Reaction | ✅ | ✅ milatra telefona |
-| Comment | ✅ | ✅ milatra telefona |
-| Friend request | ✅ | ✅ milatra telefona |
-| Friend accepted | ✅ | ✅ milatra telefona |
+|---|---|---|
+| Message vaovao | ✅ | ✅ |
+| Reaction | ✅ | ✅ |
+| Comment | ✅ | ✅ |
+| Friend request | ✅ | ✅ |
 
-**Rehefa mikantona ny app** → OneSignal push no milatra ny telefona 📱
-**Rehefa miasa ny app** → Firestore real-time notification no miasa ⚡
+**App mihidy** → OneSignal push 📱 · **App miasa** → Firestore real-time ⚡

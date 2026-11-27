@@ -78,7 +78,7 @@ export default function VIPInfo() {
         </div>
         <h3 style={{ color: 'white', fontWeight: 800, fontSize: 24, marginBottom: 8 }}>Devenir VIP</h3>
         <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: 14, lineHeight: 1.6 }}>
-          Obtenez un badge rose 🌸 et des avantages exclusifs sur Trengo.
+          Obtenez un badge rose 🌸 et des avantages exclusifs sur mitrengo.
         </p>
       </div>
 
@@ -98,7 +98,7 @@ export default function VIPInfo() {
         <h4 style={{ fontWeight: 700, fontSize: 16, marginBottom: 12, color: '#1877F2' }}>Comment obtenir le VIP ?</h4>
         <p style={{ fontSize: 14, color: '#65676B', lineHeight: 1.7, marginBottom: 14 }}>
           Envoyez votre demande d'activation VIP en un clic : elle arrive directement
-          dans l'espace d'administration Trengo.<br/><br/>
+          dans l'espace d'administration mitrengo.<br/><br/>
           L'activation se fait dans les 24h ouvrables. Vous recevrez une notification
           des que votre demande sera traitee.
         </p>

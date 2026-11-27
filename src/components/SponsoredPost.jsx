@@ -1,7 +1,7 @@
 // src/components/SponsoredPost.jsx
 // Annonce affichée comme une PUBLICATION dans le fil (photo ou vidéo).
 // Les annonces proviennent de la collection Firestore "ads" (active == true).
-// Si aucune annonce active → une "house ad" Trengo s'affiche (auto-promo).
+// Si aucune annonce active → une "house ad" mitrengo s'affiche (auto-promo).
 import { useState, useEffect } from 'react';
 import {
   collection, query, where, limit, onSnapshot, doc, updateDoc, increment,
@@ -10,12 +10,12 @@ import { db } from '../firebase';
 
 const HOUSE_AD = {
   id: '__house__',
-  sponsor: 'Trengo',
-  logo: '/trengo-logo.png',
-  text: 'Trengo — ny tambajotra sosialy malagasy 🇲🇬. Zarao, mifandraisa, mifankahalala.',
+  sponsor: 'mitrengo',
+  logo: '/mitrengo-logo.png',
+  text: 'mitrengo — ny tambajotra sosialy malagasy 🇲🇬. Zarao, mifandraisa, mifankahalala.',
   mediaType: 'image',
-  mediaURL: '/trengo-icon-512.png',
-  link: 'https://trengo-mg.vercel.app',
+  mediaURL: '/mitrengo-icon-512.png',
+  link: 'https://mitrengo-mg.vercel.app',
   cta: 'Hitsidika',
 };
 

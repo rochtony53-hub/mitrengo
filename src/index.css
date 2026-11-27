@@ -4,7 +4,7 @@
 @tailwind utilities;
 
 /* ══════════════════════════════════════════════════════════════
-   TRENGO — Ultra Premium design system (Facebook format)
+   mitrengo — Ultra Premium design system (Facebook format)
    Blanc · Bleu Facebook · Jaune · Noir · Rose cristal ·
    Doré brillant · Argenté brillant · Orange
    ══════════════════════════════════════════════════════════════ */
@@ -671,7 +671,7 @@ input::placeholder, textarea::placeholder { color: #8A8D91 !important; font-size
 /* Bouton "nouvelles publications" (fil d'actualités) */
 @keyframes fadeSlide { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
-@keyframes trengo-spin { to { transform: rotate(360deg); } }
+@keyframes mitrengo-spin { to { transform: rotate(360deg); } }
 
 
 /* ── Média cristal ──────────────────────────────────────────────────────────

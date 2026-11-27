@@ -6,7 +6,7 @@
 //
 // Rafitra mitovy amin'ny `dataSaver.js` — mba hitovy ny fitondrantena.
 
-const KEY = 'trengo_lite_mode';
+const KEY = 'mitrengo_lite_mode';
 const listeners = new Set();
 
 /**

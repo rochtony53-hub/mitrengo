@@ -1,7 +1,7 @@
 # render.yaml - Deploy config for Render.com Free Plan
 services:
   - type: web
-    name: tsengo
+    name: mitrengo
     env: static
     buildCommand: npm install && npm run build
     staticPublishPath: ./dist

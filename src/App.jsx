@@ -23,9 +23,9 @@ class ErrorBoundary extends Component {
   }
   componentDidCatch(error) {
     const isChunkError = CHUNK_ERROR_RE.test(error?.message || '');
-    const alreadyRetried = sessionStorage.getItem('tsengo_chunk_retry') === '1';
+    const alreadyRetried = sessionStorage.getItem('mitrengo_chunk_retry') === '1';
     if (isChunkError && !alreadyRetried) {
-      sessionStorage.setItem('tsengo_chunk_retry', '1');
+      sessionStorage.setItem('mitrengo_chunk_retry', '1');
       window.location.reload();
     }
   }
@@ -36,7 +36,7 @@ class ErrorBoundary extends Component {
           <p style={{ fontWeight:700, fontSize:16, color:'#050505' }}>Nisy olana teo am-pandefasana ny app</p>
           <p style={{ fontSize:13, color:'#65676B' }}>Andramo averina sokafana na tsindrio ity bokitra ity.</p>
           <button
-            onClick={() => { sessionStorage.removeItem('tsengo_chunk_retry'); window.location.reload(); }}
+            onClick={() => { sessionStorage.removeItem('mitrengo_chunk_retry'); window.location.reload(); }}
             style={{ background:'#1877F2', border:'none', borderRadius:20, padding:'10px 22px', color:'#fff', fontWeight:700, fontSize:14, cursor:'pointer', fontFamily:'Poppins' }}>
             Refresh
           </button>
@@ -159,7 +159,7 @@ function AppRoutes() {
 }
 
 export default function App() {
-  useEffect(() => { sessionStorage.removeItem('tsengo_chunk_retry'); }, []);
+  useEffect(() => { sessionStorage.removeItem('mitrengo_chunk_retry'); }, []);
   useEffect(() => { initAdMob(); }, []); // banner bas retiré → pubs in-feed (SponsoredPost)
 
   // Bouton retour matériel (Android natif) : un pas en arrière à la fois (flow Facebook).

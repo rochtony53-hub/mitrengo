@@ -3,12 +3,12 @@
  * ---------------------------------------------------------
  * Online 2-player wiring for Fanorona, built on Firebase
  * Firestore. Use a SEPARATE Firebase project from the main
- * Tsengo app so this game's quota never eats into Tsengo's.
+ * mitrengo app so this game's quota never eats into mitrengo's.
  *
  * Setup:
  *   1. Create the second Firebase project (console.firebase.google.com)
  *   2. Enable Firestore (production mode) and Authentication > Anonymous
- *   3. npm install firebase   (in the Tsengo project)
+ *   3. npm install firebase   (in the mitrengo project)
  *   4. Fill in FANORONA_FIREBASE_CONFIG below with that project's config
  *
  * Firestore layout:
@@ -34,13 +34,13 @@ import {
 } from "firebase/firestore";
 import { getAuth, signInAnonymously, onAuthStateChanged } from "firebase/auth";
 
-// Firebase project: trengo-fanorona (separate from Tsengo's main project,
-// so this game's quota never eats into Tsengo's)
+// Firebase project: mitrengo-fanorona (separate from mitrengo's main project,
+// so this game's quota never eats into mitrengo's)
 const FANORONA_FIREBASE_CONFIG = {
   apiKey: "AIzaSyDh_ztUSkbvnaCr9ySoA2IoJBe1F_BhJ-E",
-  authDomain: "trengo-fanorona.firebaseapp.com",
-  projectId: "trengo-fanorona",
-  storageBucket: "trengo-fanorona.firebasestorage.app",
+  authDomain: "mitrengo-fanorona.firebaseapp.com",
+  projectId: "mitrengo-fanorona",
+  storageBucket: "mitrengo-fanorona.firebasestorage.app",
   messagingSenderId: "386383120849",
   appId: "1:386383120849:web:f8dbdd573d8ce493d338f0",
 };
@@ -160,7 +160,7 @@ export async function submitFanoronaTurn(code, { boardAfter, nextToMove, winner,
 
 /**
  * Suggested Firestore security rules (paste into the Fanorona
- * project's Firestore rules — NOT the main Tsengo project):
+ * project's Firestore rules — NOT the main mitrengo project):
  *
  * rules_version = '2';
  * service cloud.firestore {

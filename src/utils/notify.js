@@ -28,7 +28,7 @@ export async function sendNotification({
     message: '📩',
   };
 
-  const title = `Trengo ${icons[type] || '🔔'}`;
+  const title = `mitrengo ${icons[type] || '🔔'}`;
 
   try {
     // 1. Tehirizo ao Firestore

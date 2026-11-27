@@ -194,7 +194,7 @@ export default function Artists() {
           <HiPlus size={16} /> Créer
         </button>
       </div>
-      <p style={{ fontSize: 12, color: '#65676B', margin: '10px 0 12px' }}>Découvrez les canaux musique/vidéo des créateurs de Trengo</p>
+      <p style={{ fontSize: 12, color: '#65676B', margin: '10px 0 12px' }}>Découvrez les canaux musique/vidéo des créateurs de mitrengo</p>
 
       {/* Recherche live */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#fff', border: '1px solid #E4E6EB', borderRadius: 22, padding: '10px 14px', marginBottom: 12 }}>

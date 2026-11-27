@@ -1,5 +1,5 @@
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'https://tsengo-backend.onrender.com';
-const MEDIA_URL   = import.meta.env.VITE_MEDIA_URL   || 'https://tsengo-upload.randrianarivera67.workers.dev';
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'https://mitrengo-backend.onrender.com';
+const MEDIA_URL   = import.meta.env.VITE_MEDIA_URL   || 'https://mitrengo-upload.randrianarivera67.workers.dev';
 
 const MB              = 1024 * 1024;
 const MAX_SIZE        = 500 * MB;

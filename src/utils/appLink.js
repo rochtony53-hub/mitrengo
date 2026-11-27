@@ -1,6 +1,6 @@
 // src/utils/appLink.js
-// Mamantatra ny "lien Trengo" (na URL feno na chemin) ary mamerina ny chemin interne.
-// Ohatra : https://trengo-mg.vercel.app/artists/abc123  →  /artists/abc123
+// Mamantatra ny "lien mitrengo" (na URL feno na chemin) ary mamerina ny chemin interne.
+// Ohatra : https://mitrengo-mg.vercel.app/artists/abc123  →  /artists/abc123
 
 const ROUTES = 'artists|profile|post|pages|shop|groups|events|announcements';
 

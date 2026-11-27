@@ -36,7 +36,7 @@ export default function AppearanceSettings() {
       </div>
 
       <p style={{ fontSize: 13, color: '#65676B', marginBottom: 20 }}>
-        Safidio ny endrika maha-hita ny Trengo.
+        Safidio ny endrika maha-hita ny mitrengo.
       </p>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -79,8 +79,8 @@ export default function AppearanceSettings() {
       </div>
 
       <div style={{ marginTop: 20, borderRadius: 16, overflow: 'hidden', height: 70, background: 'linear-gradient(135deg,#1877F2,#63A9FF,#FFB3D9)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <img src='/trengo-logo.png' alt="Trengo" style={{ width: 54, height: 54, objectFit: 'contain', background: 'white', borderRadius: 12, padding: 4 }} />
-        <span style={{ color: 'white', fontWeight: 800, fontSize: 22, marginLeft: 10 }}>Trengo</span>
+        <img src='/mitrengo-logo.png' alt="mitrengo" style={{ width: 54, height: 54, objectFit: 'contain', background: 'white', borderRadius: 12, padding: 4 }} />
+        <span style={{ color: 'white', fontWeight: 800, fontSize: 22, marginLeft: 10 }}>mitrengo</span>
       </div>
     </div>
   );

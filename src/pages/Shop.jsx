@@ -193,7 +193,7 @@ export default function Shop() {
           <HiPlus size={16} /> Créer
         </button>
       </div>
-      <p style={{ fontSize: 12, color: '#65676B', margin: '10px 0 12px' }}>Achetez des produits uniques proposés par les boutiques de la communauté Trengo</p>
+      <p style={{ fontSize: 12, color: '#65676B', margin: '10px 0 12px' }}>Achetez des produits uniques proposés par les boutiques de la communauté mitrengo</p>
 
       {/* ── Recherche live ── */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#fff', border: '1px solid #E4E6EB', borderRadius: 22, padding: '10px 14px', marginBottom: 12 }}>

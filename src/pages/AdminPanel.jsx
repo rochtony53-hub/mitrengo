@@ -144,7 +144,7 @@ export default function AdminPanel() {
       await updateDoc(doc(db, 'vipRequests', req.id), { status: 'approved', processedAt: new Date().toISOString() });
       try {
         await addDoc(collection(db, 'notifications'), {
-          toUid: req.requesterUid, fromUid: currentUser.uid, fromName: 'Trengo Admin', fromPhoto: '',
+          toUid: req.requesterUid, fromUid: currentUser.uid, fromName: 'mitrengo Admin', fromPhoto: '',
           type: 'general', link: '/vip',
           message: 'Votre compte VIP a ete active. Bienvenue !',
           read: false, createdAt: serverTimestamp(),
@@ -161,7 +161,7 @@ export default function AdminPanel() {
       await updateDoc(doc(db, 'vipRequests', req.id), { status: 'refused', processedAt: new Date().toISOString() });
       try {
         await addDoc(collection(db, 'notifications'), {
-          toUid: req.requesterUid, fromUid: currentUser.uid, fromName: 'Trengo Admin', fromPhoto: '',
+          toUid: req.requesterUid, fromUid: currentUser.uid, fromName: 'mitrengo Admin', fromPhoto: '',
           type: 'general', link: '/vip',
           message: 'Votre demande de compte VIP a ete refusee.',
           read: false, createdAt: serverTimestamp(),
@@ -196,7 +196,7 @@ export default function AdminPanel() {
       await updateDoc(doc(db, 'boostOrders', order.id), { status: 'approved', processedAt: new Date().toISOString() });
       try {
         await addDoc(collection(db, 'notifications'), {
-          toUid: order.requesterUid, fromUid: currentUser.uid, fromName: 'Trengo Admin', fromPhoto: '',
+          toUid: order.requesterUid, fromUid: currentUser.uid, fromName: 'mitrengo Admin', fromPhoto: '',
           type: 'boost', message: `Votre commande de boost (${order.days} jour${order.days > 1 ? 's' : ''}) a été validée 🚀`,
           read: false, createdAt: serverTimestamp(),
         });
@@ -213,7 +213,7 @@ export default function AdminPanel() {
       await updateDoc(doc(db, 'boostOrders', order.id), { status: 'refused', processedAt: new Date().toISOString() });
       try {
         await addDoc(collection(db, 'notifications'), {
-          toUid: order.requesterUid, fromUid: currentUser.uid, fromName: 'Trengo Admin', fromPhoto: '',
+          toUid: order.requesterUid, fromUid: currentUser.uid, fromName: 'mitrengo Admin', fromPhoto: '',
           type: 'general',
           link: order.targetType === 'post'    ? `/post/${order.targetId}`
               : order.targetType === 'profile' ? `/profile/${order.targetId}`
@@ -273,7 +273,7 @@ export default function AdminPanel() {
       });
       try {
         await addDoc(collection(db, 'notifications'), {
-          toUid: post.uid, fromUid: currentUser.uid, fromName: 'Trengo Admin', fromPhoto: '',
+          toUid: post.uid, fromUid: currentUser.uid, fromName: 'mitrengo Admin', fromPhoto: '',
           type: 'boost', postId: post.id,
           message: `Votre publication a été boostée pendant ${days} jour${days > 1 ? 's' : ''} 🚀`,
           read: false, createdAt: serverTimestamp(),
@@ -449,7 +449,7 @@ export default function AdminPanel() {
             <HiShieldCheck size={21} color="#fff" />
           </div>
           <div style={{ minWidth:0 }}>
-            <p style={{ fontWeight:800, fontSize:16, lineHeight:1.1 }}>Trengo</p>
+            <p style={{ fontWeight:800, fontSize:16, lineHeight:1.1 }}>mitrengo</p>
             <p style={{ fontSize:10.5, color:'#98A2B3' }}>Panel Admin</p>
           </div>
         </div>
@@ -507,7 +507,7 @@ export default function AdminPanel() {
         <div style={{ background: 'linear-gradient(135deg,#1877F218,#00C85311)', border: '1px solid #1877F244', borderRadius: 14, padding: '12px 14px', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 12 }}>
           <HiDownload size={22} color="#3b82f6" style={{ flexShrink: 0 }} />
           <div style={{ flex: 1, minWidth: 0 }}>
-            <p style={{ fontWeight: 700, fontSize: 14, color: '#050505' }}>Installer l'application Trengo</p>
+            <p style={{ fontWeight: 700, fontSize: 14, color: '#050505' }}>Installer l'application mitrengo</p>
             <p style={{ fontSize: 11, color: '#65676B' }}>
               {installState === 'installed' ? '✅ Déjà installée sur cet appareil'
                 : installState === 'ready' ? "Prête à installer sur l'écran d'accueil"

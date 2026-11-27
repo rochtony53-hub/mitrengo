@@ -1,5 +1,5 @@
 // src/components/CommentSheet.jsx
-// Panneau commentaire — fomba Facebook, endrika Trengo.
+// Panneau commentaire — fomba Facebook, endrika mitrengo.
 //
 // ⚠️ COMPOSANT TSY MBOLA VOAROHY : tsy misy pejy mampiasa azy amin'ity dingana
 // ity. Azo alefa amin'ny production tsy misy fiantraikany mihitsy.

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 // Pull-to-refresh "façon Facebook" :
 //  - Résistance élastique (courbe non linéaire) rehefa misintona midina
 //  - Effet RESSORT (mievotra / spring bounce) rehefa alefa ny tanana
-//  - Logo Tsengo mihodina + mievotra mandritra ny chargement
+//  - Logo mitrengo mihodina + mievotra mandritra ny chargement
 //  - Miandry ny fahavitan'ny onRefresh() MARINA (Promise) fa tsy 800ms raikitra
 //  - Tsy "silent no-op" intsony : na misy chargement mandeha aza dia mbola
 //    tanterahina ny refresh (ny logique dia ao amin'ny onRefresh)
@@ -105,8 +105,8 @@ export default function PullToRefresh({ onRefresh }) {
   // Tap "Accueil" eo amin'ny barre de navigation → refresh koa
   useEffect(() => {
     function onHomeTap() { doRefresh(); }
-    window.addEventListener('trengo:refresh-home', onHomeTap);
-    return () => window.removeEventListener('trengo:refresh-home', onHomeTap);
+    window.addEventListener('mitrengo:refresh-home', onHomeTap);
+    return () => window.removeEventListener('mitrengo:refresh-home', onHomeTap);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -136,10 +136,10 @@ export default function PullToRefresh({ onRefresh }) {
           style={{
             borderRadius: '50%',
             transform: spinning ? undefined : `scale(${0.7 + progress * 0.3})`,
-            animation: spinning ? 'tsengo-spin-breathe .8s ease-in-out infinite' : undefined,
+            animation: spinning ? 'mitrengo-spin-breathe .8s ease-in-out infinite' : undefined,
           }} />
       </div>
-      <style>{`@keyframes tsengo-spin-breathe {
+      <style>{`@keyframes mitrengo-spin-breathe {
         0%   { transform: scale(.82) rotate(0deg);   opacity:.75; }
         50%  { transform: scale(1.14) rotate(180deg); opacity:1;   }
         100% { transform: scale(.82) rotate(360deg);  opacity:.75; }

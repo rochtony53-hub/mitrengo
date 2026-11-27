@@ -1,4 +1,4 @@
-// src/pages/Register.jsx — Inscription Trengo en 3 étapes
+// src/pages/Register.jsx — Inscription mitrengo en 3 étapes
 // Étape 1 : création du compte (nom, username, email, mot de passe)
 // Étape 2 : infos du profil (travail, étude, villes, contact, site web) — Ignorer possible
 // Étape 3 : photo de profil + photo de couverture — Ignorer possible
@@ -265,8 +265,8 @@ export default function Register() {
     }}>
       <div style={{ width: '100%', maxWidth: 420 }}>
         <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <img src="/trengo-logo.png" alt="Trengo" style={{ width:64, height:64, objectFit:"contain", margin:"0 auto 10px", display:"block", filter:'drop-shadow(0 4px 14px rgba(0,0,0,0.35))' }}/>
-          <h1 style={{ fontSize: 28, fontWeight: 800, color: '#FFFFFF', letterSpacing: -1, textShadow: '0 2px 12px rgba(0,0,0,0.45)' }}>Trengo</h1>
+          <img src="/mitrengo-logo.png" alt="mitrengo" style={{ width:64, height:64, objectFit:"contain", margin:"0 auto 10px", display:"block", filter:'drop-shadow(0 4px 14px rgba(0,0,0,0.35))' }}/>
+          <h1 style={{ fontSize: 28, fontWeight: 800, color: '#FFFFFF', letterSpacing: -1, textShadow: '0 2px 12px rgba(0,0,0,0.45)' }}>mitrengo</h1>
         </div>
 
         <div className="card" style={{ padding: 28 }}>
@@ -349,7 +349,7 @@ export default function Register() {
               <form onSubmit={handleInfoSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <div>
                   <label style={inputLabel}>Travail</label>
-                  <input className="input" type="text" name="work" value={infoForm.work} onChange={handleInfoChange} placeholder="Ex : Développeur chez Trengo" maxLength={80} />
+                  <input className="input" type="text" name="work" value={infoForm.work} onChange={handleInfoChange} placeholder="Ex : Développeur chez mitrengo" maxLength={80} />
                 </div>
                 <div>
                   <label style={inputLabel}>Étude</label>

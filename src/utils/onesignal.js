@@ -1,11 +1,11 @@
 // src/utils/onesignal.js — ⚠️ Migré vers FCM (Firebase Cloud Messaging)
 // Ny anaran'ny fichier sy ny exports dia notazonina mba tsy hanova ny call sites rehetra.
-// Push : Trengo → Render (/notify, firebase-admin) → FCM (Google) → Téléphone
+// Push : mitrengo → Render (/notify, firebase-admin) → FCM (Google) → Téléphone
 import { getMessaging, getToken, onMessage, isSupported } from 'firebase/messaging';
 import { doc, updateDoc, arrayUnion, arrayRemove } from 'firebase/firestore';
 import app, { db, auth } from '../firebase';
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'https://tsengo-backend.onrender.com';
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'https://mitrengo-backend.onrender.com';
 /**
  * En-tête fanamarinana ho an'ny backend.
  * ID token Firebase — voamarina amin'i Google, tsy azo foronina.
@@ -60,7 +60,7 @@ async function initFCM(uid) {
           const actions = d.canReply === '1'
             ? [{ action: 'reply', type: 'text', title: 'Répondre', placeholder: 'Votre message...', icon: '/notif-reply.png' }, { action: 'close', title: 'Fermer', icon: '/notif-close.png' }]
             : [{ action: 'open', title: 'Voir', icon: '/notif-open.png' }, { action: 'close', title: 'Fermer', icon: '/notif-close.png' }];
-          reg.showNotification(d.title || 'Trengo', {
+          reg.showNotification(d.title || 'mitrengo', {
             body: d.body || '',
             icon: d.icon || '/icon-192.png',
             badge: '/icon-96.png',

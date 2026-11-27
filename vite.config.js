@@ -9,7 +9,8 @@ export default defineConfig({
       output: {
         manualChunks: {
           'firebase-core': ['firebase/app', 'firebase/auth'],
-          'firebase-db':   ['firebase/firestore', 'firebase/database'],
+          'firebase-firestore': ['firebase/firestore'],
+          'firebase-rtdb':   ['firebase/database'],
           'firebase-storage': ['firebase/storage'],
           'react-core': ['react', 'react-dom'],
           'react-router': ['react-router-dom'],

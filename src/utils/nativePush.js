@@ -8,7 +8,7 @@ import { PushNotifications } from '@capacitor/push-notifications';
 import { doc, updateDoc, arrayUnion, arrayRemove } from 'firebase/firestore';
 import { db, auth } from '../firebase';
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'https://tsengo-backend.onrender.com';
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'https://mitrengo-backend.onrender.com';
 /** ID token Firebase — tsy misy secret ao anaty bundle intsony. */
 async function authHeader() {
   const u = auth.currentUser;
@@ -17,8 +17,8 @@ async function authHeader() {
     return { 'Content-Type': 'application/json', Authorization: `Bearer ${await u.getIdToken()}` };
   } catch (e) { return null; }
 }
-const CHANNEL_ID = 'trengo_default';
-const CHANNEL_MSG = 'trengo_messages';
+const CHANNEL_ID = 'mitrengo_default';
+const CHANNEL_MSG = 'mitrengo_messages';
 
 let currentUid = null;
 let currentToken = null;
@@ -43,7 +43,7 @@ export async function initNativePush(uid) {
     // Canal (Android 8+)
     try {
       await PushNotifications.createChannel({
-        id: CHANNEL_ID, name: 'Trengo', description: 'Notifications Trengo',
+        id: CHANNEL_ID, name: 'mitrengo', description: 'Notifications mitrengo',
         importance: 5, visibility: 1, vibration: true, lights: true,
       });
     } catch (e) { /* ignore */ }
@@ -130,7 +130,7 @@ export async function sendTestPush(uid) {
     const r = await fetch(`${BACKEND_URL}/notify`, {
       method: 'POST',
       headers: (await authHeader()) || { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ toExternalId: uid, title: 'Trengo 🔔', message: 'Test de notification — ça marche !', data: { type: 'test', url: '/notifications' } }),
+      body: JSON.stringify({ toExternalId: uid, title: 'mitrengo 🔔', message: 'Test de notification — ça marche !', data: { type: 'test', url: '/notifications' } }),
     });
     const body = await r.text().catch(() => '');
     return { ok: r.ok, status: r.status, body: body.slice(0, 300) };

@@ -3,8 +3,8 @@
 // ary mampahafantatra ny composant rehetra mampiasa azy (Home, Reels, Profile, GroupPage)
 // rehefa miova ny valiny (na dia tsy mamerina fanontàna ny page aza).
 
-const KEY = 'trengo_data_saver';
-const OLD_KEY = 'tsengo_data_saver';
+const KEY = 'mitrengo_data_saver';
+const OLD_KEY = 'mitrengo_data_saver';
 const listeners = new Set();
 
 export function isDataSaverOn() {

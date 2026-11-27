@@ -1038,7 +1038,7 @@ const fields = {
       // ── Publication ADMIN → mahazo notification ny mpampiasa REHETRA ──
       if (userProfile?.isAdmin) {
         notifyAllUsers({
-          title: 'Trengo',
+          title: 'mitrengo',
           message: (fields.content || '').trim().slice(0, 120) || `${authorName} a publié une annonce`,
           postId: postRef.id, fromName: authorName, fromPhoto: authorPhoto,
         }).catch(() => {});
@@ -1086,7 +1086,7 @@ const fields = {
         // ── Publication ADMIN → mahazo notification ny mpampiasa REHETRA ──
         if (userProfile?.isAdmin) {
           notifyAllUsers({
-            title: 'Trengo',
+            title: 'mitrengo',
             message: (fields.content || '').trim().slice(0, 120) || `${authorName} a publié une annonce`,
             postId: postRef.id, fromName: authorName, fromPhoto: authorPhoto,
           }).catch(() => {});
@@ -1731,7 +1731,7 @@ const fields = {
           display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none',
         }}>
           <img src="/icon-192.png" alt="" width={62} height={62}
-            style={{ borderRadius: '50%', boxShadow: '0 4px 18px rgba(0,0,0,.18)', animation: 'trengo-spin .8s linear infinite' }} />
+            style={{ borderRadius: '50%', boxShadow: '0 4px 18px rgba(0,0,0,.18)', animation: 'mitrengo-spin .8s linear infinite' }} />
         </div>
       )}
 
@@ -3045,7 +3045,7 @@ const fields = {
               { icon:<span style={{ fontSize:20 }}>😊</span>, label: postMood || 'Humeur / Activité', action:() => { setComposerMoreOpen(false); setMoodPickerOpen(true); } },
               { icon:<HiPaperAirplane size={20} color="#1877F2"/>, label: allowMessages ? 'Recevoir des messages : Activé' : 'Recevoir des messages : Désactivé', action:() => setAllowMessages(p => !p) },
               { icon:<span className="icon-badge-3d" style={{ width:26, height:26, borderRadius:8, background:'linear-gradient(145deg,#3DD9C4,#12A48D)', display:'inline-flex' }}><HiCalendar size={14} color="white"/></span>, label:'Créer un événement', action:() => { setComposerMoreOpen(false); navigate('/events'); } },
-              { icon:<span className="icon-badge-3d" style={{ width:26, height:26, borderRadius:8, background:'linear-gradient(145deg,#FF6B6B,#E0242D)', display:'inline-flex' }}><HiVideoCamera size={14} color="white"/></span>, label:'Lancer un direct', action:() => { setComposerMoreOpen(false); alert("Le Live arrive bientôt sur Trengo — une infrastructure vidéo dédiée est en préparation. En attendant, essayez une Story ou un Reel !"); } },
+              { icon:<span className="icon-badge-3d" style={{ width:26, height:26, borderRadius:8, background:'linear-gradient(145deg,#FF6B6B,#E0242D)', display:'inline-flex' }}><HiVideoCamera size={14} color="white"/></span>, label:'Lancer un direct', action:() => { setComposerMoreOpen(false); alert("Le Live arrive bientôt sur mitrengo — une infrastructure vidéo dédiée est en préparation. En attendant, essayez une Story ou un Reel !"); } },
             ].map((item, i) => (
               <button key={i} onClick={item.action} style={{ width:'100%', display:'flex', alignItems:'center', gap:14, padding:'13px 20px', background:'none', border:'none', cursor:'pointer', fontFamily:'Poppins', fontSize:15, fontWeight:600, color:'#050505', textAlign:'left' }}>
                 {item.icon} {item.label}

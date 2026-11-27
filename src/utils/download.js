@@ -1,12 +1,12 @@
 // src/utils/download.js
 // Telechargement REEL, SANS backend.
-//  - APK natif : plugin TrengoDownloader -> DownloadManager Android
+//  - APK natif : plugin mitrengoDownloader -> DownloadManager Android
 //    => le fichier arrive dans /Download + notification systeme, aucun CORS.
 //  - Web/PWA : fetch -> blob -> <a download>. Si le CORS du bucket bloque,
 //    fallback : ouverture dans un nouvel onglet (l'utilisateur enregistre).
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
-const TrengoDownloader = registerPlugin('TrengoDownloader');
+const mitrengoDownloader = registerPlugin('mitrengoDownloader');
 
 const EXT_BY_TYPE = { image: 'jpg', photo: 'jpg', video: 'mp4', audio: 'mp3', music: 'mp3' };
 const MIME_BY_EXT = {
@@ -26,15 +26,15 @@ function extFrom(url, mediaType) {
 }
 
 function safeName(name) {
-  return String(name || 'trengo')
+  return String(name || 'mitrengo')
     .replace(/[\\/:*?"<>|]+/g, '_')
     .replace(/\s+/g, '_')
-    .slice(0, 60) || 'trengo';
+    .slice(0, 60) || 'mitrengo';
 }
 
 function buildName(url, mediaType, filename) {
   const ext = extFrom(url, mediaType);
-  const base = safeName((filename || `trengo_${mediaType || 'media'}_${Date.now()}`).replace(/\.[a-zA-Z0-9]{2,4}$/, ''));
+  const base = safeName((filename || `mitrengo_${mediaType || 'media'}_${Date.now()}`).replace(/\.[a-zA-Z0-9]{2,4}$/, ''));
   return `${base}.${ext}`;
 }
 
@@ -75,7 +75,7 @@ export async function downloadMedia(url, mediaType = 'image', filename) {
 
   if (Capacitor.isNativePlatform()) {
     try {
-      await TrengoDownloader.download({ url, filename: name, mime });
+      await mitrengoDownloader.download({ url, filename: name, mime });
       return { ok: true, mode: 'native', filename: name };
     } catch (e) {
       // Si le plugin manque (vieil APK), on retombe sur le web

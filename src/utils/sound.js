@@ -1,4 +1,4 @@
-// src/utils/sound.js — Sonerie manokana ho an'i Trengo
+// src/utils/sound.js — Sonerie manokana ho an'i mitrengo
 
 export function playMessageSound() {
   try {

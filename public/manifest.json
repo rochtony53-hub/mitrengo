@@ -1,7 +1,7 @@
 {
-  "name": "Trengo",
-  "short_name": "Trengo",
-  "description": "Réseau social Trengo",
+  "name": "mitrengo",
+  "short_name": "mitrengo",
+  "description": "Réseau social mitrengo",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",

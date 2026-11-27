@@ -7,7 +7,7 @@ dist/
 .vercel
 .env*.local
 .env*
-*.bak-tsengo
+*.bak-mitrengo
 *.bak
 .env
 .env.*

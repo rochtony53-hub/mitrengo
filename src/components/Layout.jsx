@@ -246,7 +246,7 @@ export default function Layout({ children }) {
 
   async function handleSearch(val) {
     setSearch(val);
-    // Lien Trengo collé → ouvrir directement la page
+    // Lien mitrengo collé → ouvrir directement la page
     const link = parseAppLink(val);
     if (link) { setSearch(''); setSearchOpen(false); setSearchBarOpen(false); navigate(link); return; }
     if (!val.trim()) { setSearchResults({ users: [], posts: [] }); setSearchOpen(false); return; }
@@ -382,7 +382,7 @@ export default function Layout({ children }) {
           display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none',
         }}>
           <img src="/icon-192.png" alt="" width={62} height={62}
-            style={{ borderRadius: '50%', boxShadow: '0 4px 18px rgba(0,0,0,.18)', animation: 'trengo-spin .8s linear infinite' }} />
+            style={{ borderRadius: '50%', boxShadow: '0 4px 18px rgba(0,0,0,.18)', animation: 'mitrengo-spin .8s linear infinite' }} />
         </div>
       )}
 
@@ -605,7 +605,7 @@ export default function Layout({ children }) {
             </div>
             <h3 style={{ fontWeight: 800, fontSize: 17, marginBottom: 8 }}>Le Live arrive bientôt</h3>
             <p style={{ fontSize: 13, color: '#65676B', lineHeight: 1.6, marginBottom: 16 }}>
-              La diffusion en direct demande une infrastructure vidéo spécifique, pas encore mise en place sur Trengo.
+              La diffusion en direct demande une infrastructure vidéo spécifique, pas encore mise en place sur mitrengo.
               En attendant, vous pouvez partager vos moments avec une <strong>Story</strong> ou un <strong>Reel</strong>.
             </p>
             <button onClick={() => setLiveInfoOpen(false)} className="btn-blue" style={{ padding: '10px 28px', fontSize: 14, borderRadius: 20 }}>Compris</button>
@@ -707,7 +707,7 @@ export default function Layout({ children }) {
           {bottomNav.map(({ path, navState, icon, badge, color, isCenter, label }) => {
             const active = isActive(path);
             const go = () => {
-              if (path === '/' && location.pathname === '/') { window.dispatchEvent(new CustomEvent('trengo:refresh-home')); return; }
+              if (path === '/' && location.pathname === '/') { window.dispatchEvent(new CustomEvent('mitrengo:refresh-home')); return; }
               const tabPaths = bottomNav.map(it => it.path);
               const isLateralTabSwitch = path !== '/' && location.pathname !== '/' && tabPaths.includes(location.pathname);
               navigate(path, { replace: isLateralTabSwitch, state: navState });

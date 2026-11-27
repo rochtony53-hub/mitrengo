@@ -2,7 +2,7 @@
 // Ny panier dia fitehirizana ny articles tian'ny mpividy : avy eo izy miantso (tel:)
 // na mandefa message mivantana amin'ny page boutique.
 
-const KEY = 'trengo_cart_v1';
+const KEY = 'mitrengo_cart_v1';
 
 function read() {
   try { return JSON.parse(localStorage.getItem(KEY)) || []; }
@@ -12,7 +12,7 @@ function read() {
 function write(items) {
   try { localStorage.setItem(KEY, JSON.stringify(items)); } catch {}
   // Avela ho fantatry ny composants rehetra (badge, modale…) fa niova ny panier
-  try { window.dispatchEvent(new Event('trengo-cart-updated')); } catch {}
+  try { window.dispatchEvent(new Event('mitrengo-cart-updated')); } catch {}
 }
 
 /** Lisitry ny articles ao anaty panier. */
@@ -53,9 +53,9 @@ export function removeFromCart(postId) {
 /** Mihaino ny fiovan'ny panier — mamerina fonction unsubscribe. */
 export function subscribeCart(cb) {
   const fn = () => cb(read());
-  window.addEventListener('trengo-cart-updated', fn);
+  window.addEventListener('mitrengo-cart-updated', fn);
   window.addEventListener('storage', fn);   // fiovana avy amin'ny onglet hafa
-  return () => { window.removeEventListener('trengo-cart-updated', fn); window.removeEventListener('storage', fn); };
+  return () => { window.removeEventListener('mitrengo-cart-updated', fn); window.removeEventListener('storage', fn); };
 }
 
 /** Numéro voalohany azo antsoina ao amin'ny contact ("034... / 032..." → "034..."). */

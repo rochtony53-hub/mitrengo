@@ -1,5 +1,5 @@
 // src/utils/identity.js — Page Sera supprimée
-const KEY = 'trengo_identity_v1';
+const KEY = 'mitrengo_identity_v1';
 // Nettoyer localStorage au cas où un user avait type:'page' sauvegardé
 try { localStorage.removeItem(KEY); } catch {}
 

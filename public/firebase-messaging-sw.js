@@ -1,10 +1,10 @@
-// Trengo — Service Worker FCM
+// mitrengo — Service Worker FCM
 // Ny "notification" payload dia asehon'ny SDK ho azy (na mikatona tanteraka aza
 // ny app) — ka TSY mampiseho intsony ity SW ity (tsy misy doublon).
 // Ny listener notificationclick dia soratana ALOHAN'ny firebase mba ho izy no
 // voalohany mandray (stopImmediatePropagation = tsy mandray intsony ny an'ny SDK).
 
-const BACKEND_URL = 'https://tsengo-backend.onrender.com';
+const BACKEND_URL = 'https://mitrengo-backend.onrender.com';
 
 function extractData(notification) {
   const raw = notification.data || {};
@@ -34,12 +34,12 @@ self.addEventListener('notificationclick', function (event) {
         }),
       }).then(r => {
         if (!r.ok) throw new Error('HTTP ' + r.status);
-        return self.registration.showNotification('Trengo ✓', {
+        return self.registration.showNotification('mitrengo ✓', {
           body: 'Réponse envoyée : ' + text.slice(0, 60),
           icon: '/icon-192.png', badge: '/icon-96.png', tag: 'reply_ok',
         });
       }).catch(() =>
-        self.registration.showNotification('Trengo ⚠️', {
+        self.registration.showNotification('mitrengo ⚠️', {
           body: "Échec de l'envoi — ouvrez l'app pour répondre",
           icon: '/icon-192.png', tag: 'reply_fail',
         })
@@ -78,20 +78,20 @@ importScripts('https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-com
 
 firebase.initializeApp({
   apiKey: "AIzaSyBAWMCviG_3t5zsZaffmyGVmfVys9jLjno",
-  authDomain: "tsengo.firebaseapp.com",
-  projectId: "tsengo",
-  storageBucket: "tsengo.firebasestorage.app",
+  authDomain: "mitrengo.firebaseapp.com",
+  projectId: "mitrengo",
+  storageBucket: "mitrengo.firebasestorage.app",
   messagingSenderId: "346673250242",
   appId: "1:346673250242:web:b1b826f630c443f144e05b",
 });
 firebase.messaging();   // mandray ny push sy mampiseho ho azy — tsy misy onBackgroundMessage
 
 
-/* ── TRENGO_PWA_FETCH : nécessaire pour l'installabilité PWA + offline léger ──
+/* ── mitrengo_PWA_FETCH : nécessaire pour l'installabilité PWA + offline léger ──
  * Chrome n'affiche "Installer" que si le SW possède un handler 'fetch'.
  * On intercepte UNIQUEMENT les navigations (network-first, cache de secours).
  * Les assets (chunks JS hashés) passent au réseau → pas de chunk périmé. */
-const TRENGO_CACHE = 'trengo-shell-v1';
+const mitrengo_CACHE = 'mitrengo-shell-v1';
 self.addEventListener('install',  (e) => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (event) => {
@@ -99,7 +99,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET' || req.mode !== 'navigate') return;
   event.respondWith(
     fetch(req)
-      .then((res) => { const c = res.clone(); caches.open(TRENGO_CACHE).then((k) => k.put('/', c)); return res; })
+      .then((res) => { const c = res.clone(); caches.open(mitrengo_CACHE).then((k) => k.put('/', c)); return res; })
       .catch(() => caches.match('/'))
   );
 });

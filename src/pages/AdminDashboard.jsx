@@ -67,7 +67,7 @@ export default function AdminDashboard({
 
   const maxCountry = s.countries.length ? s.countries[0].count : 1;
   const ACT = {
-    user:   { icon: 'users',   tone: 'blue',   text: "s'est inscrit sur Trengo" },
+    user:   { icon: 'users',   tone: 'blue',   text: "s'est inscrit sur mitrengo" },
     post:   { icon: 'image',   tone: 'green',  text: 'a publié une nouvelle publication' },
     shop:   { icon: 'shop',    tone: 'amber',  text: 'a créé une nouvelle boutique' },
     artist: { icon: 'artist',  tone: 'purple', text: 'a rejoint les artistes' },
@@ -119,7 +119,7 @@ export default function AdminDashboard({
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap', marginBottom: 18 }}>
         <div style={{ flex: 1, minWidth: 200 }}>
           <h1 style={{ fontSize: 22, fontWeight: 800, lineHeight: 1.2 }}>Bienvenue, {adminName} !</h1>
-          <p className="adm-muted" style={{ fontSize: 12.5, marginTop: 3 }}>Voici un aperçu complet de votre plateforme Trengo.</p>
+          <p className="adm-muted" style={{ fontSize: 12.5, marginTop: 3 }}>Voici un aperçu complet de votre plateforme mitrengo.</p>
         </div>
         <div className="adm-per">
           {[7, 14, 30].map(d => (
@@ -238,7 +238,7 @@ export default function AdminDashboard({
               <span style={{ fontSize: 15.5, fontWeight: 700 }}>Besoin d'aide ?</span>
             </div>
             <p style={{ fontSize: 12.5, opacity: .92, lineHeight: 1.5 }}>
-              Consultez la documentation ou contactez l'équipe support Trengo.
+              Consultez la documentation ou contactez l'équipe support mitrengo.
             </p>
           </div>
 

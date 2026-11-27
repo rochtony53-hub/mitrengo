@@ -3,7 +3,7 @@ import { Capacitor } from '@capacitor/core';
 import { AdMob, BannerAdPosition, BannerAdSize } from '@capacitor-community/admob';
 
 // ⚠️ TEST Ad Unit ID an'i Google (miasa eran-tany, tsy mandoa vola).
-// Soloy amin'ny Ad Unit ID tena an'ny Tsengo rehefa vita ny kaonty AdMob.
+// Soloy amin'ny Ad Unit ID tena an'ny mitrengo rehefa vita ny kaonty AdMob.
 const BANNER_ID = 'ca-app-pub-3940256099942544/6300978111';
 
 let initialized = false;

@@ -64,9 +64,9 @@ export default function Login() {
       <div style={{ width: '100%', maxWidth: 400 }}>
         {/* Logo */}
         <div style={{ textAlign: 'center', marginBottom: 40 }}>
-          <img src="/trengo-logo.png" alt="Trengo" style={{ width:96, height:96, objectFit:"contain", margin:"0 auto 12px", display:"block", filter:'drop-shadow(0 4px 14px rgba(0,0,0,0.35))' }}/>
-          <h1 style={{ fontSize: 32, fontWeight: 800, color: '#FFFFFF', letterSpacing: -1, textShadow: '0 2px 12px rgba(0,0,0,0.45)' }}>Trengo</h1>
-          <p style={{ color: '#F0F2F5', marginTop: 4, fontSize: 14, textShadow: '0 1px 8px rgba(0,0,0,0.5)' }}>{t('welcomeTo')} Trengo</p>
+          <img src="/mitrengo-logo.png" alt="mitrengo" style={{ width:96, height:96, objectFit:"contain", margin:"0 auto 12px", display:"block", filter:'drop-shadow(0 4px 14px rgba(0,0,0,0.35))' }}/>
+          <h1 style={{ fontSize: 32, fontWeight: 800, color: '#FFFFFF', letterSpacing: -1, textShadow: '0 2px 12px rgba(0,0,0,0.45)' }}>mitrengo</h1>
+          <p style={{ color: '#F0F2F5', marginTop: 4, fontSize: 14, textShadow: '0 1px 8px rgba(0,0,0,0.5)' }}>{t('welcomeTo')} mitrengo</p>
         </div>
 
         {!showReset ? (

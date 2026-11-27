@@ -1,6 +1,6 @@
 // src/components/Linkify.jsx
 // Manova ny lien ao anaty lahatsoratra ho clicable.
-// Ny lien Trengo (interne) dia mandeha amin'ny navigation anatiny (tsy misokatra onglet vaovao).
+// Ny lien mitrengo (interne) dia mandeha amin'ny navigation anatiny (tsy misokatra onglet vaovao).
 import { useNavigate } from 'react-router-dom';
 import { splitRich } from '../utils/appLink';
 

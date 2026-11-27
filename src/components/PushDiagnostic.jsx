@@ -7,7 +7,7 @@ import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import { sendTestPush, getNativeToken, getLastError, initNativePush } from '../utils/nativePush';
 
-const BACKEND = import.meta.env.VITE_BACKEND_URL || 'https://tsengo-backend.onrender.com';
+const BACKEND = import.meta.env.VITE_BACKEND_URL || 'https://mitrengo-backend.onrender.com';
 
 function withTimeout(promise, ms, fallback) {
   return Promise.race([
